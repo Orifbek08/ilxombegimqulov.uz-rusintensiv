@@ -1,0 +1,26 @@
+# Netlify sozlamalari
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Ariza formasi: /rusintensiv/api/lead → Netlify funksiyasi
+[[redirects]]
+  from = "/rusintensiv/api/lead"
+  to = "/.netlify/functions/lead"
+  status = 200
+  force = true
+
+# Bosh sahifa (/) manzil o‘zgarmasdan ruscha landingni ko‘rsatadi
+[[redirects]]
+  from = "/"
+  to = "/rusintensiv/"
+  status = 200
+
+[[headers]]
+  for = "/rusintensiv/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/rusintensiv/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
