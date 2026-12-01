@@ -246,10 +246,6 @@ section{padding:88px 0}
 .final p{margin:10px 0 0;color:rgba(255,255,255,.8);font-size:17px}
 .final .btn{font-size:17px;padding:17px 30px}
 
-/* footer */
-footer{background:var(--ink);color:rgba(255,255,255,.75);font-size:14px;padding:34px 0}
-footer p{margin:0 0 6px}
-footer a{color:#fff}
 
 /* telefondagi doimiy tugma */
 .sticky{display:none}
@@ -315,7 +311,6 @@ footer a{color:#fff}
   .defn{padding:26px 22px 110px}
   .defn-ic{top:auto;bottom:16px;right:20px;transform:none;width:72px;height:72px}
   .place-card{min-height:260px}
-  footer{padding-bottom:96px}
 
   .sticky{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,26,51,.97);color:#fff;transform:translateY(110%);transition:transform .25s ease}
   .sticky.on{transform:none}

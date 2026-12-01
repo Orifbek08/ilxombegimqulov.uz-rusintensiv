@@ -8,10 +8,7 @@
     eventStart: '2027-01-29T10:00:00+03:00',      // 1-kun (Moskva vaqti)
     eventEnd:   '2027-01-31T20:00:00+03:00',      // 3-kun tugashi
     leadEndpoint: '/rusintensiv/api/lead',        // netlify.toml shu manzilni funksiyaga ulaydi
-    telegram:  'https://t.me/Ilxombegimkulov',
-    whatsapp:  'https://wa.me/998909696624',
-    instagram: 'https://www.instagram.com/ilxom.begimkulov',
-    phone:     '+998 55 503 61 00',
+    phone:     '+998 55 503 61 00',              // forma yuborilmasa ko‘rsatiladigan raqam
     metrikaId: null                               // Yandex.Metrika raqami bo‘lsa, masalan 12345678
   };
 
@@ -35,7 +32,7 @@
       phoneErr: 'Напишите номер полностью, например +7 900 123-45-67',
       sending: 'Отправляем…',
       submit: 'Записаться',
-      fail: (tg) => `Заявка не отправилась. Проверьте интернет и попробуйте ещё раз или <a href="${tg}" target="_blank" rel="noopener">напишите в Telegram</a>.`,
+      fail: (tel, ph) => `Заявка не отправилась. Проверьте интернет и попробуйте ещё раз или позвоните: <a href="tel:${tel}">${ph}</a>.`,
       video: 'Видео-отзыв'
     },
     uz: {
@@ -49,7 +46,7 @@
       phoneErr: 'Рақамни тўлиқ ёзинг, масалан +7 900 123-45-67',
       sending: 'Юборилмоқда…',
       submit: 'Ёзилиш',
-      fail: (tg) => `Ариза юборилмади. Интернетни текшириб қайта уриниб кўринг ёки <a href="${tg}" target="_blank" rel="noopener">Telegram’да ёзинг</a>.`,
+      fail: (tel, ph) => `Ариза юборилмади. Интернетни текшириб қайта уриниб кўринг ёки қўнғироқ қилинг: <a href="tel:${tel}">${ph}</a>.`,
       video: 'Видео-фикр'
     }
   }[LANG];
@@ -57,11 +54,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  /* ---------- kontakt havolalari (CONFIG dan) ---------- */
-  $$('[data-tg]').forEach(a => { a.href = CONFIG.telegram; });
-  $$('[data-wa]').forEach(a => { a.href = CONFIG.whatsapp; });
-  $$('[data-ig]').forEach(a => { a.href = CONFIG.instagram; });
-  $$('[data-phone]').forEach(a => { a.href = 'tel:' + CONFIG.phone.replace(/[^\d+]/g, ''); a.textContent = CONFIG.phone; });
 
   // til almashtirganda shu bo‘limda qolish (#hash ni saqlaymiz)
   $$('[data-lang-link]').forEach(a => a.addEventListener('click', () => {
@@ -148,7 +140,7 @@
   function openForm(tariff) {
     if (tariff) F.tariff.value = tariff;
     if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
-    setTimeout(() => (form.hidden ? $('a', done) : F.name).focus(), 50);
+    setTimeout(() => (form.hidden ? $('button', done) : F.name).focus(), 50);
   }
   function closeForm() {
     if (typeof modal.close === 'function') modal.close(); else modal.removeAttribute('open');
@@ -183,7 +175,7 @@
   }
 
   function showDone() {
-    form.hidden = true; done.hidden = false; $('a', done).focus();
+    form.hidden = true; done.hidden = false; $('button', done).focus();
     try {
       if (window.fbq) window.fbq('track', 'Lead');
       if (window.ym && CONFIG.metrikaId) window.ym(CONFIG.metrikaId, 'reachGoal', 'lead');
@@ -217,7 +209,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       showDone();
     } catch (_) {
-      formError.innerHTML = T.fail(CONFIG.telegram);
+      formError.innerHTML = T.fail(CONFIG.phone.replace(/[^\d+]/g, ''), CONFIG.phone);
       formError.hidden = false;
     } finally {
       clearTimeout(timer); submitBtn.disabled = false; submitBtn.textContent = T.submit;

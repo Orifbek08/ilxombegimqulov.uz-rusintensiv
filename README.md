@@ -37,7 +37,7 @@ Matnni o‘zgartirish: ruscha — `rusintensiv/index.html`, o‘zbekcha — `rus
 | `TG_CHAT_ID` | arizalar tushadigan chat/guruh ID si (bir nechta bo‘lsa vergul bilan) |
 | `BITRIX_WEBHOOK_URL` | Bitrix24 kiruvchi vebhuk, masalan `https://kompaniya.bitrix24.ru/rest/1/abc123/` (faqat CRM huquqi bilan) |
 
-Kamida bittasi kerak, keyin **Deploys → Trigger deploy**. Sozlanmaguncha forma "yuborilmadi" deydi va Telegram’ga yozishni taklif qiladi.
+Kamida bittasi kerak, keyin **Deploys → Trigger deploy**. Sozlanmaguncha forma "yuborilmadi" deydi va telefon raqamini ko‘rsatadi.
 
 Guruh ID sini olish: botni guruhga qo‘shing, guruhga biror narsa yozing, `https://api.telegram.org/bot<TOKEN>/getUpdates` ni oching — `chat.id` (manfiy son) kerak.
 
@@ -51,9 +51,9 @@ Asosiy sayt (`Orifbek08/ilxombegimqulov`) ham Netlify’da. Uning `_redirects` f
 
 Sahifadagi hamma havolalar `/rusintensiv/...` bilan boshlangani uchun ikkala domenda ham ishlaydi.
 
-## Kontaktlar va sana
+## Sozlamalar
 
-`rusintensiv/app.js` → `CONFIG`: `telegram`, `whatsapp`, `instagram`, `phone`, `eventStart`, `metrikaId` (Yandex.Metrika). Hozir asosiy saytdagi kontaktlar qo‘yilgan.
+`rusintensiv/app.js` → `CONFIG`: `phone` (forma yuborilmasa ko‘rsatiladi), `eventStart`, `metrikaId` (Yandex.Metrika). Sahifada Telegram/WhatsApp tugmalari va footer yo‘q — ariza faqat forma orqali keladi.
 
 ## Tekshirib turish kerak
 
